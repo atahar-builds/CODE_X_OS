@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE X OS — Complete Setup Guide</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #111119; --panel: #15151f;
+    --border: #1e1e2e; --muted: #2a2a3e;
+    --cyan: #00d4ff; --violet: #7c3aed; --emerald: #10b981;
+    --amber: #f59e0b; --rose: #f43f5e;
+    --text: #e0e0f0; --ghost: #8888aa; --dim: #555577;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* Header */
+  .hero { text-align: center; padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem; }
+  .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; color: var(--cyan); text-shadow: 0 0 30px rgba(0,212,255,0.4); margin-bottom: 0.5rem; }
+  .hero .sub { color: var(--ghost); font-family: monospace; font-size: 0.85rem; letter-spacing: 0.2em; }
+  .hero .badges { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.7rem; font-family: monospace; font-weight: 600; letter-spacing: 0.08em; border: 1px solid; }
+  .b-cyan { background: rgba(0,212,255,0.1); color: var(--cyan); border-color: rgba(0,212,255,0.3); }
+  .b-violet { background: rgba(124,58,237,0.1); color: var(--violet); border-color: rgba(124,58,237,0.3); }
+  .b-emerald { background: rgba(16,185,129,0.1); color: var(--emerald); border-color: rgba(16,185,129,0.3); }
+  .b-amber { background: rgba(245,158,11,0.1); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+
+  /* Sections */
+  .section { margin-bottom: 3rem; }
+  h2 { font-size: 1.4rem; font-weight: 700; color: white; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
+  h2 .num { font-family: monospace; font-size: 0.75rem; color: var(--cyan); background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); border-radius: 4px; padding: 2px 8px; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 1.5rem 0 0.5rem; }
+
+  /* Code blocks */
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin: 0.75rem 0; }
+  code { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.82rem; color: var(--cyan); }
+  pre code { color: var(--text); }
+  .cmd { color: var(--emerald); }
+  .comment { color: var(--dim); font-style: italic; }
+  .key { color: var(--amber); }
+  .val { color: var(--cyan); }
+
+  /* Inline code */
+  p code, li code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.82rem; color: var(--amber); }
+
+  /* Info boxes */
+  .info { background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.2); border-left: 3px solid var(--cyan); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; }
+  .warn { background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.2); border-left: 3px solid var(--amber); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; color: var(--text); }
+  .danger { background: rgba(244,63,94,0.05); border: 1px solid rgba(244,63,94,0.2); border-left: 3px solid var(--rose); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; color: var(--text); }
+  .success { background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); border-left: 3px solid var(--emerald); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; color: var(--text); }
+
+  /* Steps */
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 1rem; margin-bottom: 1.25rem; align-items: flex-start; }
+  .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.75rem; color: var(--cyan); font-weight: 700; margin-top: 2px; }
+  .step-body { flex: 1; }
+  .step-body strong { color: white; display: block; margin-bottom: 0.25rem; }
+  .step-body p { color: var(--ghost); font-size: 0.88rem; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+  th { text-align: left; padding: 0.6rem 1rem; background: var(--surface); border-bottom: 1px solid var(--border); font-family: monospace; font-size: 0.75rem; color: var(--ghost); letter-spacing: 0.08em; text-transform: uppercase; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(30,30,46,0.5); vertical-align: top; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td:first-child { color: var(--cyan); font-family: monospace; font-size: 0.82rem; }
+
+  /* File tree */
+  .tree { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; font-family: monospace; font-size: 0.82rem; line-height: 2; }
+  .tree .folder { color: var(--amber); }
+  .tree .file { color: var(--ghost); }
+  .tree .root { color: var(--cyan); font-weight: 700; }
+
+  ul { padding-left: 1.5rem; }
+  li { margin: 0.3rem 0; color: var(--ghost); font-size: 0.88rem; }
+  li strong { color: var(--text); }
+  p { color: var(--ghost); margin-bottom: 0.75rem; font-size: 0.9rem; }
+
+  .toc { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2.5rem; }
+  .toc h3 { color: var(--ghost); font-size: 0.75rem; font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .toc a { display: block; color: var(--cyan); text-decoration: none; font-size: 0.85rem; padding: 2px 0; }
+  .toc a:hover { text-decoration: underline; }
+
+  footer { text-align: center; padding: 2rem; color: var(--dim); font-family: monospace; font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>CODE X OS</h1>
+    <div class="sub">COMPLETE SETUP & DEPLOYMENT GUIDE</div>
+    <div class="badges">
+      <span class="badge b-cyan">React + Vite PWA</span>
+      <span class="badge b-violet">Node.js + Express</span>
+      <span class="badge b-emerald">MongoDB</span>
+      <span class="badge b-amber">JWT + Private Key Auth</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Contents</h3>
+    <a href="#overview">1. System Overview</a>
+    <a href="#structure">2. Project Structure</a>
+    <a href="#prereqs">3. Prerequisites</a>
+    <a href="#backend-setup">4. Backend Setup</a>
+    <a href="#frontend-setup">5. Frontend Setup</a>
+    <a href="#seed">6. Seed the Database</a>
+    <a href="#run">7. Run Locally</a>
+    <a href="#deploy-backend">8. Deploy Backend (Render)</a>
+    <a href="#deploy-frontend">9. Deploy Frontend (Vercel)</a>
+    <a href="#api">10. API Reference</a>
+    <a href="#roles">11. Role & Permission Matrix</a>
+    <a href="#discipline">12. Discipline Engine Logic</a>
+    <a href="#trouble">13. Troubleshooting</a>
+  </div>
+
+  <!-- 1. OVERVIEW -->
+  <div class="section" id="overview">
+    <h2><span class="num">01</span> System Overview</h2>
+    <p>CODE X OS is a production-ready PWA for AI startup team execution. It enforces strict role isolation, tracks task completion with real countdown timers, and applies automatic discipline when deadlines are missed.</p>
+    <table>
+      <tr><th>Feature</th><th>Detail</th></tr>
+      <tr><td>Auth</td><td>JWT + Private Key (CXOS-XXXX-XXXX-XXXX format)</td></tr>
+      <tr><td>Roles</td><td>CEO, AI_ENGINEER, BACKEND_ENGINEER, FRONTEND_ENGINEER, DATA_ENGINEER</td></tr>
+      <tr><td>Role isolation</td><td>Users only see their own data. CEO sees all (separate panels).</td></tr>
+      <tr><td>Discipline</td><td>1 miss = warning, 2 miss = 24h lock, 3+ miss = escalation flag</td></tr>
+      <tr><td>Scoring</td><td>On-time = full points. Late = 50% points. Missed = -penalty points.</td></tr>
+      <tr><td>Streak</td><td>Consecutive daily completions. Breaks on any miss or lock.</td></tr>
+      <tr><td>PWA</td><td>Installable on mobile and desktop. Offline-capable via service worker.</td></tr>
+    </table>
+  </div>
+
+  <!-- 2. STRUCTURE -->
+  <div class="section" id="structure">
+    <h2><span class="num">02</span> Project Structure</h2>
+    <div class="tree">
+<span class="root">codex-os/</span>
+├── <span class="folder">backend/</span>
+│   ├── <span class="folder">config/</span>         <span class="comment"># db.js — MongoDB connection</span>
+│   ├── <span class="folder">controllers/</span>     <span class="comment"># authController, taskController</span>
+│   ├── <span class="folder">middleware/</span>      <span class="comment"># auth.js — protect, ceoOnly, checkLocked, roleIsolation</span>
+│   ├── <span class="folder">models/</span>          <span class="comment"># User.js, Task.js, Resource.js</span>
+│   ├── <span class="folder">routes/</span>          <span class="comment"># auth, users, tasks, resources, dashboard, leaderboard</span>
+│   ├── <span class="folder">utils/</span>           <span class="comment"># cronJobs.js, seed.js</span>
+│   ├── <span class="file">.env.example</span>
+│   ├── <span class="file">package.json</span>
+│   └── <span class="file">server.js</span>        <span class="comment"># Express entry point</span>
+│
+└── <span class="folder">frontend/</span>
+    ├── <span class="folder">public/</span>          <span class="comment"># PWA icons, favicon</span>
+    ├── <span class="folder">src/</span>
+    │   ├── <span class="folder">components/</span>
+    │   │   └── <span class="folder">shared/</span>    <span class="comment"># Layout, Sidebar, CountdownTimer, StatCard, ProgressRing</span>
+    │   ├── <span class="folder">contexts/</span>        <span class="comment"># AuthContext.jsx</span>
+    │   ├── <span class="folder">pages/</span>           <span class="comment"># Login, Register, Dashboard, CEO, Tasks, Resources, Leaderboard</span>
+    │   ├── <span class="folder">styles/</span>          <span class="comment"># index.css (Tailwind + custom)</span>
+    │   ├── <span class="folder">utils/</span>           <span class="comment"># api.js (axios instance)</span>
+    │   ├── <span class="file">App.jsx</span>          <span class="comment"># Routes + auth guards</span>
+    │   └── <span class="file">main.jsx</span>
+    ├── <span class="file">.env.example</span>
+    ├── <span class="file">index.html</span>
+    ├── <span class="file">tailwind.config.js</span>
+    ├── <span class="file">vite.config.js</span>    <span class="comment"># Includes VitePWA plugin</span>
+    └── <span class="file">package.json</span>
+    </div>
+  </div>
+
+  <!-- 3. PREREQS -->
+  <div class="section" id="prereqs">
+    <h2><span class="num">03</span> Prerequisites</h2>
+    <p>Install these before proceeding:</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Node.js 18+</strong>
+          <p>Download from <code>nodejs.org</code>. Verify: <code>node --version</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>MongoDB Atlas (free)</strong>
+          <p>Create account at <code>mongodb.com/cloud/atlas</code>. Create a free cluster. Get your connection string.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Git</strong>
+          <p>Download from <code>git-scm.com</code>. Verify: <code>git --version</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BACKEND SETUP -->
+  <div class="section" id="backend-setup">
+    <h2><span class="num">04</span> Backend Setup</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Install dependencies</strong>
+<pre><code><span class="cmd">cd</span> codex-os/backend
+<span class="cmd">npm install</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Create .env file</strong>
+<pre><code><span class="cmd">cp</span> .env.example .env</code></pre>
+          <p>Edit <code>.env</code> with your values:</p>
+<pre><code><span class="key">PORT</span>=<span class="val">5000</span>
+<span class="key">MONGODB_URI</span>=<span class="val">mongodb+srv://USER:PASS@cluster.mongodb.net/codexos</span>
+<span class="key">JWT_SECRET</span>=<span class="val">your_very_long_random_secret_here_minimum_32_chars</span>
+<span class="key">JWT_EXPIRE</span>=<span class="val">7d</span>
+<span class="key">NODE_ENV</span>=<span class="val">development</span>
+<span class="key">FRONTEND_URL</span>=<span class="val">http://localhost:5173</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Generate a strong JWT secret</strong>
+<pre><code><span class="cmd">node</span> -e "console.log(require('crypto').randomBytes(64).toString('hex'))"</code></pre>
+          <p>Copy the output into your <code>JWT_SECRET</code> value.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Test the server starts</strong>
+<pre><code><span class="cmd">npm run dev</span>
+<span class="comment"># Output: 🚀 CODE X OS Backend running on port 5000</span></code></pre>
+        </div>
+      </div>
+    </div>
+    <div class="warn">⚠️ Never commit your <code>.env</code> file. It contains your MongoDB credentials and JWT secret.</div>
+  </div>
+
+  <!-- 5. FRONTEND SETUP -->
+  <div class="section" id="frontend-setup">
+    <h2><span class="num">05</span> Frontend Setup</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Install dependencies</strong>
+<pre><code><span class="cmd">cd</span> ../frontend
+<span class="cmd">npm install</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Create .env file</strong>
+<pre><code><span class="cmd">cp</span> .env.example .env</code></pre>
+<pre><code><span class="key">VITE_API_URL</span>=<span class="val">http://localhost:5000/api</span>
+<span class="key">VITE_APP_NAME</span>=<span class="val">CODE X OS</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Add PWA icons to public/</strong>
+          <p>Generate icons at <code>realfavicongenerator.net</code> and place in <code>public/</code>:</p>
+          <ul>
+            <li><code>pwa-192x192.png</code></li>
+            <li><code>pwa-512x512.png</code></li>
+            <li><code>apple-touch-icon.png</code></li>
+            <li><code>favicon.ico</code></li>
+          </ul>
+          <p>Or create a minimal SVG placeholder:</p>
+<pre><code><span class="comment"># favicon.svg (paste into public/favicon.svg)</span>
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"&gt;
+  &lt;rect width="32" height="32" rx="4" fill="#0a0a0f"/&gt;
+  &lt;text x="16" y="22" text-anchor="middle" fill="#00d4ff"
+    font-family="monospace" font-size="18" font-weight="bold"&gt;X&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SEED -->
+  <div class="section" id="seed">
+    <h2><span class="num">06</span> Seed the Database</h2>
+    <p>The seed script creates 5 users (one per role), 9 tasks, and 15 curated resources. It prints all login credentials including private keys to the console.</p>
+    <pre><code><span class="cmd">cd</span> backend
+<span class="cmd">node utils/seed.js</span>
+
+<span class="comment"># Output example:</span>
+<span class="comment"># ═══════════════════════════════════════</span>
+<span class="comment">#   CODE X OS — SEED COMPLETE</span>
+<span class="comment"># ═══════════════════════════════════════</span>
+<span class="comment">#   CEO</span>
+<span class="comment">#   Email:    ceo@codexos.dev</span>
+<span class="comment">#   Password: CodeX@2024!</span>
+<span class="comment">#   Key:      CXOS-AB3X-7YKP-QM2R</span>
+<span class="comment">#   ...</span></code></pre>
+    <div class="danger">🔑 Copy ALL private keys from this output before proceeding. They are hashed and cannot be recovered from the database.</div>
+  </div>
+
+  <!-- 7. RUN LOCALLY -->
+  <div class="section" id="run">
+    <h2><span class="num">07</span> Run Locally</h2>
+    <p>Open two terminals:</p>
+    <h3>Terminal 1 — Backend</h3>
+<pre><code><span class="cmd">cd</span> codex-os/backend
+<span class="cmd">npm run dev</span>
+<span class="comment"># Runs on http://localhost:5000</span></code></pre>
+    <h3>Terminal 2 — Frontend</h3>
+<pre><code><span class="cmd">cd</span> codex-os/frontend
+<span class="cmd">npm run dev</span>
+<span class="comment"># Runs on http://localhost:5173</span></code></pre>
+    <div class="success">✅ Visit <code>http://localhost:5173</code> and log in with any seed credentials.</div>
+    <div class="info">💡 Login requires all 3: Email + Password + Private Key (CXOS-XXXX-XXXX-XXXX format)</div>
+  </div>
+
+  <!-- 8. DEPLOY BACKEND -->
+  <div class="section" id="deploy-backend">
+    <h2><span class="num">08</span> Deploy Backend — Render.com</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Push to GitHub</strong>
+<pre><code><span class="cmd">git init</span>
+<span class="cmd">git add .</span>
+<span class="cmd">git commit -m</span> "initial commit"
+<span class="cmd">git remote add origin</span> https://github.com/YOUR/codex-os.git
+<span class="cmd">git push -u origin main</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Create Web Service on Render</strong>
+          <ul>
+            <li>Go to <code>render.com</code> → New → Web Service</li>
+            <li>Connect your GitHub repo</li>
+            <li>Root directory: <code>backend</code></li>
+            <li>Build command: <code>npm install</code></li>
+            <li>Start command: <code>node server.js</code></li>
+            <li>Instance type: Free</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Add Environment Variables on Render</strong>
+          <p>In the Render dashboard → Environment tab, add:</p>
+          <table>
+            <tr><th>Key</th><th>Value</th></tr>
+            <tr><td>MONGODB_URI</td><td>Your MongoDB Atlas connection string</td></tr>
+            <tr><td>JWT_SECRET</td><td>Your 64-char random secret</td></tr>
+            <tr><td>JWT_EXPIRE</td><td>7d</td></tr>
+            <tr><td>NODE_ENV</td><td>production</td></tr>
+            <tr><td>FRONTEND_URL</td><td>https://your-app.vercel.app</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Note your backend URL</strong>
+          <p>After deploy: <code>https://codex-os-backend.onrender.com</code> — you'll need this for the frontend.</p>
+        </div>
+      </div>
+    </div>
+    <div class="warn">⚠️ Free Render instances sleep after 15 minutes of inactivity. Upgrade to Starter ($7/mo) for always-on behavior.</div>
+  </div>
+
+  <!-- 9. DEPLOY FRONTEND -->
+  <div class="section" id="deploy-frontend">
+    <h2><span class="num">09</span> Deploy Frontend — Vercel</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Import project on Vercel</strong>
+          <ul>
+            <li>Go to <code>vercel.com</code> → New Project</li>
+            <li>Import your GitHub repo</li>
+            <li>Root directory: <code>frontend</code></li>
+            <li>Framework: Vite</li>
+            <li>Build command: <code>npm run build</code></li>
+            <li>Output directory: <code>dist</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Set Environment Variables on Vercel</strong>
+<pre><code><span class="key">VITE_API_URL</span>=<span class="val">https://codex-os-backend.onrender.com/api</span></code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Add vercel.json for SPA routing</strong>
+          <p>Create <code>frontend/vercel.json</code>:</p>
+<pre><code>{
+  <span class="key">"rewrites"</span>: [
+    { <span class="key">"source"</span>: <span class="val">"/((?!api/.*).*)"</span>, <span class="key">"destination"</span>: <span class="val">"/"</span> }
+  ]
+}</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Deploy</strong>
+          <p>Click Deploy. Your app is live at <code>https://codex-os.vercel.app</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Run seed on production</strong>
+          <p>Update <code>FRONTEND_URL</code> on Render to your Vercel URL, then run seed pointing to production MongoDB.</p>
+        </div>
+      </div>
+    </div>
+    <div class="success">✅ Production deployment complete. Install as PWA on mobile: open in browser → "Add to Home Screen"</div>
+  </div>
+
+  <!-- 10. API REFERENCE -->
+  <div class="section" id="api">
+    <h2><span class="num">10</span> API Reference</h2>
+    <h3>Authentication</h3>
+    <table>
+      <tr><th>Method</th><th>Route</th><th>Auth</th><th>Description</th></tr>
+      <tr><td>POST</td><td>/api/auth/register</td><td>None</td><td>Create account, returns JWT + private key</td></tr>
+      <tr><td>POST</td><td>/api/auth/login</td><td>None</td><td>Login with email + password + private key</td></tr>
+      <tr><td>GET</td><td>/api/auth/me</td><td>JWT</td><td>Get current user profile</td></tr>
+    </table>
+    <h3>Tasks</h3>
+    <table>
+      <tr><th>Method</th><th>Route</th><th>Auth</th><th>Description</th></tr>
+      <tr><td>GET</td><td>/api/tasks</td><td>JWT</td><td>List tasks (filtered by role automatically)</td></tr>
+      <tr><td>POST</td><td>/api/tasks</td><td>CEO only</td><td>Create task</td></tr>
+      <tr><td>POST</td><td>/api/tasks/:id/complete</td><td>JWT + unlocked</td><td>Mark task complete</td></tr>
+      <tr><td>DELETE</td><td>/api/tasks/:id</td><td>CEO only</td><td>Delete task</td></tr>
+    </table>
+    <h3>Dashboard</h3>
+    <table>
+      <tr><th>Method</th><th>Route</th><th>Auth</th><th>Description</th></tr>
+      <tr><td>GET</td><td>/api/dashboard/me</td><td>JWT</td><td>Personal dashboard (tasks + resources + stats)</td></tr>
+      <tr><td>GET</td><td>/api/dashboard/ceo</td><td>CEO</td><td>Multi-panel CEO view — all roles</td></tr>
+      <tr><td>POST</td><td>/api/dashboard/ceo/unlock/:userId</td><td>CEO</td><td>Override-unlock a locked user</td></tr>
+      <tr><td>POST</td><td>/api/dashboard/ceo/mission/:userId</td><td>CEO</td><td>Toggle mission mode for a user</td></tr>
+    </table>
+    <h3>Resources</h3>
+    <table>
+      <tr><th>Method</th><th>Route</th><th>Auth</th><th>Description</th></tr>
+      <tr><td>GET</td><td>/api/resources</td><td>JWT</td><td>Get resources for current role</td></tr>
+      <tr><td>POST</td><td>/api/resources</td><td>CEO</td><td>Add resource</td></tr>
+      <tr><td>DELETE</td><td>/api/resources/:id</td><td>CEO</td><td>Remove resource</td></tr>
+    </table>
+  </div>
+
+  <!-- 11. ROLES -->
+  <div class="section" id="roles">
+    <h2><span class="num">11</span> Role & Permission Matrix</h2>
+    <table>
+      <tr><th>Permission</th><th>CEO</th><th>AI Eng</th><th>BE Eng</th><th>FE Eng</th><th>Data Eng</th></tr>
+      <tr><td>View own dashboard</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+      <tr><td>View all dashboards</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>View own tasks</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+      <tr><td>View all tasks</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Create task</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Complete own task</td><td>✅</td><td>✅*</td><td>✅*</td><td>✅*</td><td>✅*</td></tr>
+      <tr><td>Add resources</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Unlock users</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>Toggle mission mode</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+    </table>
+    <p>* = only if account is not locked</p>
+  </div>
+
+  <!-- 12. DISCIPLINE -->
+  <div class="section" id="discipline">
+    <h2><span class="num">12</span> Discipline Engine Logic</h2>
+    <p>The discipline engine runs automatically via cron job every hour (<code>0 * * * *</code>). It also runs on login to release expired locks.</p>
+    <table>
+      <tr><th>Event</th><th>Effect</th></tr>
+      <tr><td>Task completed on time</td><td>+full points + streak +1</td></tr>
+      <tr><td>Task completed late</td><td>+50% points, streak continues</td></tr>
+      <tr><td>1st missed deadline</td><td>+5 penalty points, warning only</td></tr>
+      <tr><td>2nd missed deadline</td><td>+5 penalty points, 24h auto-lock, streak = 0</td></tr>
+      <tr><td>3rd+ missed deadline</td><td>+5 penalty points, 48h lock, escalation flag raised</td></tr>
+      <tr><td>CEO override unlock</td><td>Lock cleared, escalation flag cleared</td></tr>
+      <tr><td>Time-based auto-unlock</td><td>Lock released when unlockAt timestamp passes</td></tr>
+    </table>
+    <div class="info">💡 The cron job runs on the backend server. On Render free tier, the server sleeps — run cron manually or upgrade to keep it always-on.</div>
+  </div>
+
+  <!-- 13. TROUBLESHOOTING -->
+  <div class="section" id="trouble">
+    <h2><span class="num">13</span> Troubleshooting</h2>
+    <h3>MongoDB connection fails</h3>
+    <ul>
+      <li>Check your IP is whitelisted in Atlas (Network Access → 0.0.0.0/0 for dev)</li>
+      <li>Verify the connection string format: <code>mongodb+srv://user:pass@cluster.mongodb.net/dbname</code></li>
+      <li>Ensure username/password have no special chars, or URL-encode them</li>
+    </ul>
+    <h3>Login fails with "Invalid private key"</h3>
+    <ul>
+      <li>Private keys are case-sensitive and include hyphens: <code>CXOS-AB3X-7YKP-QM2R</code></li>
+      <li>Re-run seed to get fresh keys: <code>node utils/seed.js</code></li>
+      <li>Private keys are hashed — they cannot be recovered from the DB, only regenerated via seed</li>
+    </ul>
+    <h3>CORS errors in browser</h3>
+    <ul>
+      <li>Set <code>FRONTEND_URL</code> in backend .env to your exact frontend URL (no trailing slash)</li>
+      <li>In production: set to your Vercel URL, e.g. <code>https://codex-os.vercel.app</code></li>
+    </ul>
+    <h3>PWA not installing</h3>
+    <ul>
+      <li>Must be served over HTTPS (Vercel handles this automatically)</li>
+      <li>Ensure all 3 icon files exist in <code>public/</code></li>
+      <li>Open DevTools → Application → Manifest to debug</li>
+    </ul>
+    <h3>Tasks not auto-marking missed</h3>
+    <ul>
+      <li>The cron job runs hourly on the backend. On Render free tier the server may be sleeping.</li>
+      <li>Trigger manually: <code>POST /api/health</code> to wake the server first</li>
+      <li>Or add an uptime monitor (UptimeRobot, free) to ping the server every 10 min</li>
+    </ul>
+    <h3>Vite build fails</h3>
+    <pre><code><span class="cmd">npm run build 2>&1 | head -50</span>
+<span class="comment"># Check for missing env variables — all VITE_ prefixed vars must exist</span></code></pre>
+  </div>
+
+</div>
+<footer>CODE X OS v1.0 — Built for AI startup execution | React + Vite + Node.js + MongoDB</footer>
+</body>
+</html>

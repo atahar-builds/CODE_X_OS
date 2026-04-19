@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cyan: #00d4ff;
+    --violet: #7c3aed;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --bg: #0a0a0f;
+    --surface: #111119;
+    --panel: #15151f;
+    --border: #1e1e2e;
+  }
+
+  html { font-size: 14px; }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e0e0f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3e; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a5e; }
+
+  /* Selection */
+  ::selection { background: rgba(0,212,255,0.2); color: #00d4ff; }
+}
+
+@layer components {
+
+  /* Grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Glow effects */
+  .glow-cyan { box-shadow: 0 0 20px rgba(0,212,255,0.2), inset 0 0 20px rgba(0,212,255,0.05); }
+  .glow-violet { box-shadow: 0 0 20px rgba(124,58,237,0.2); }
+  .glow-emerald { box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+  .glow-rose { box-shadow: 0 0 20px rgba(244,63,94,0.2); }
+  .text-glow-cyan { text-shadow: 0 0 10px rgba(0,212,255,0.7); }
+  .text-glow-violet { text-shadow: 0 0 10px rgba(124,58,237,0.7); }
+
+  /* Panel / card base */
+  .panel {
+    @apply bg-panel border border-border rounded-lg;
+  }
+
+  .panel-hover {
+    @apply panel transition-all duration-200 hover:border-cyan/30 hover:shadow-lg;
+  }
+
+  /* Mono label */
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono;
+  }
+  .badge-green { @apply badge bg-emerald/10 text-emerald border border-emerald/20; }
+  .badge-yellow { @apply badge bg-amber/10 text-amber border border-amber/20; }
+  .badge-red { @apply badge bg-rose/10 text-rose border border-rose/20; }
+  .badge-cyan { @apply badge bg-cyan/10 text-cyan border border-cyan/20; }
+  .badge-violet { @apply badge bg-violet/10 text-violet border border-violet/20; }
+  .badge-ghost { @apply badge bg-muted/50 text-ghost border border-border; }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-mono
+    border transition-all duration-150 cursor-pointer select-none;
+  }
+  .btn-cyan {
+    @apply btn border-cyan/40 text-cyan bg-cyan/10
+    hover:bg-cyan/20 hover:border-cyan hover:shadow-[0_0_12px_rgba(0,212,255,0.3)]
+    active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border-border text-ghost bg-transparent
+    hover:border-muted hover:text-white hover:bg-muted/30
+    active:scale-[0.98];
+  }
+  .btn-danger {
+    @apply btn border-rose/40 text-rose bg-rose/10
+    hover:bg-rose/20 hover:border-rose active:scale-[0.98];
+  }
+  .btn-violet {
+    @apply btn border-violet/40 text-violet bg-violet/10
+    hover:bg-violet/20 hover:border-violet active:scale-[0.98];
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-surface border border-border rounded px-3 py-2
+    text-white font-mono text-sm placeholder-dim
+    focus:outline-none focus:border-cyan/50 focus:ring-1 focus:ring-cyan/20
+    transition-colors duration-150;
+  }
+
+  /* Scan line overlay */
+  .scanline::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.3), transparent);
+    animation: scan 6s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    @apply w-full h-1 bg-muted rounded-full overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  /* Role color map */
+  .role-CEO { @apply text-amber border-amber/30 bg-amber/10; }
+  .role-AI_ENGINEER { @apply text-cyan border-cyan/30 bg-cyan/10; }
+  .role-BACKEND_ENGINEER { @apply text-violet border-violet/30 bg-violet/10; }
+  .role-FRONTEND_ENGINEER { @apply text-emerald border-emerald/30 bg-emerald/10; }
+  .role-DATA_ENGINEER { @apply text-rose border-rose/30 bg-rose/10; }
+}
+
+@layer utilities {
+  .text-xs-mono { @apply text-xs font-mono; }
+  .border-dim { @apply border-border; }
+
+  /* Animate slide in on mount */
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 100vh; }
+  }
+}
